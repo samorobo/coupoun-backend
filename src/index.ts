@@ -12,6 +12,15 @@ import {
   deleteUser,
 } from "./controllers/userController";
 import { checkAuth } from "./middleware/auth";
+import {
+  createOffer,
+  deleteOffer,
+  getAllOffers,
+  getOfferById,
+  getOffersByUserId,
+  updateOffer,
+  updateOfferStatus,
+} from "./controllers/offersController";
 const app = express();
 
 // Middleware
@@ -25,7 +34,16 @@ app.post("/api/login", login);
 app.post("/api/verify-otp", verifyOtp);
 
 app.get("/api/users", getUsers);
+app.post("/api/users", register);
 app.get("/api/users/:id", getUserById);
+
+app.post("/api/offers", createOffer);
+app.get("/api/offers", getAllOffers);
+app.get("/api/offers/:id", getOfferById);
+app.get("/api/offers/user/:userId", getOffersByUserId);
+app.put("/api/offers/:id", updateOffer);
+app.delete("/api/offers/:id", deleteOffer);
+app.patch("/api/offers/:id/status", updateOfferStatus);
 
 // Health check
 app.get("/health", (req, res) => {
