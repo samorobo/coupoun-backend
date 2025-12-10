@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
-import { JWT_SECRET } from "../config/env";
+import dotenv from "dotenv";
+dotenv.config();
 
 export interface JwtPayload {
   id: number;
@@ -7,9 +8,9 @@ export interface JwtPayload {
 }
 
 export const generateToken = (payload: JwtPayload): string => {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
+  return jwt.sign(payload, process.env.JWT_SECRET!, { expiresIn: "7d" });
 };
 
 export const verifyToken = (token: string): JwtPayload => {
-  return jwt.verify(token, JWT_SECRET) as JwtPayload;
+  return jwt.verify(token, process.env.JWT_SECRET!) as JwtPayload;
 };

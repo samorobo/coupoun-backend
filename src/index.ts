@@ -1,7 +1,9 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import { PORT } from "./config/env";
 import { register, login, verifyOtp } from "./controllers/authController";
 // import { authLimiter, apiLimiter } from './middleware/rateLimit';
 import {
@@ -68,6 +70,6 @@ app.use(
   }
 );
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+app.listen(process.env.PORT || 3000, () => {
+  console.log(`Server running on http://localhost:${process.env.PORT || 3000}`);
 });
